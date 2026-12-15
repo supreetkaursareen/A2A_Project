@@ -1,0 +1,2 @@
+# Optional: only needed for adk_bridge.py
+google-adk>=1.0.0

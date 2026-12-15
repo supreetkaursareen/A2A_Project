@@ -1,0 +1,22 @@
+import unittest
+
+from a2a_demo import A2AService, text_from, trip_details
+
+
+class A2ADemoTests(unittest.TestCase):
+    def test_extracts_trip_details(self):
+        self.assertEqual(trip_details("Plan a 4 day trip to Chennai for 3 people"), ("Chennai", 4, 3))
+
+    def test_specialist_returns_completed_a2a_task(self):
+        task = A2AService("budget", 9102).process({"id": "task-1", "contextId": "ctx-1", "message": {"parts": [{"kind": "text", "text": "3 day trip to Pune"}]}})
+        self.assertEqual(task["status"]["state"], "completed")
+        self.assertIn("Budget specialist", text_from(task["status"]["message"]))
+
+    def test_agent_card_advertises_a2a_endpoint(self):
+        card = A2AService("itinerary", 9101).agent_card()
+        self.assertEqual(card["protocolVersion"], "0.3")
+        self.assertTrue(card["url"].endswith(":9101/"))
+
+
+if __name__ == "__main__":
+    unittest.main()
