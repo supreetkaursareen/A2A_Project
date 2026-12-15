@@ -1,7 +1,5 @@
 # ADK + A2A travel-planning demo
 
-This is a small, runnable demonstration of the two ideas in the linked Google Agent Development Kit (ADK) video:
-
 1. give each agent one focused responsibility; and
 2. let a coordinator combine their work.
 
@@ -88,14 +86,3 @@ ADK decides when to call `get_itinerary` and `get_budget`; those tools keep the 
 python -m unittest discover -s tests -v
 ```
 
-## What to say in the demonstration
-
-- **Agent Card**: how another system discovers an agent's name, skill and endpoint.
-- **Task**: the unit of work passed between agents, with `taskId` and `contextId` for tracing and follow-ups.
-- **Coordinator**: owns the user-facing plan and delegates narrowly scoped work.
-- **Specialists**: do not know about each other. They can be deployed, secured and upgraded independently.
-- **ADK bridge**: illustrates where an LLM-enabled ADK agent fits; it treats A2A calls as tools instead of tightly coupling the agents.
-
-## Deliberate boundaries for production
-
-This is a teaching sample, not a production booking system.  Before deployment, add identity between services, authorization per skill, a durable task/session store, timeouts/retries/circuit breaking, typed domain schemas, observability, and real availability/pricing data.  Never make booking or payment actions from free-form model output without confirmation.
